@@ -1,0 +1,131 @@
+﻿pedido_id,data,produto,categoria,cliente_id,cidade,canal,quantidade,preco_unitario,status
+PED-0001,2025-02-25,Luminária Smart,Casa Inteligente,CLI-058,São Paulo,site,4,189.9,CONCLUIDO
+PED-0002,2025-12-27,Mochila Urban,Utilidades,CLI-016,São Paulo,marketplace,3,224.91, concluido
+PED-0003,2025-10-04,Suporte para Notebook,Utilidades,CLI-061,Salvador, loja física,2,125.91,Concluido
+PED-0004,2025-02-27,Cadeira Ergo,Móveis,CLI-014,Recife,aplicativo,3,1259.9,Concluido
+PED-0005,2025-05-19,Cadeira Ergo,Móveis,CLI-035,Recife,marketplace,4,1199.9,Concluido
+PED-0006,2025-05-14,Mochila Urban,Utilidades,CLI-019,Recife,marketplace,3,237.41,CONCLUIDO
+PED-0007,2025-12-29,Headset Cloud,Acessórios,CLI-015,São Paulo,marketplace,1,265.9, concluido
+PED-0008,2025-07-19,Cadeira Ergo,Móveis,CLI-003,Rio de Janeiro,marketplace,2,1139.9,CONCLUIDO
+PED-0009,2025-02-07,Suporte para Notebook,Utilidades,CLI-083,Brasília,aplicativo,5,146.9,CONCLUIDO
+PED-0010,2025-12-14,Luminária Smart,Casa Inteligente,CLI-033,Curitiba,site,1,170.91, concluido
+PED-0011,2025-06-27,Mochila Urban,Utilidades,CLI-051,Fortaleza,site,2,237.41,concluido
+PED-0012,2025-07-27,Smart Speaker Mini,Casa Inteligente,CLI-009,Curitiba,marketplace,4,399.9, concluido
+PED-0013,2025-11-18,Headset Cloud,Acessórios,CLI-063,Recife, loja física,3,265.9,CONCLUIDO
+PED-0014,2025-12-20,Mouse Precision,Acessórios,CLI-061,Belo Horizonte, site,3,151.91,concluido
+PED-0015,2025-08-08,Notebook Pulse 14,Eletrônicos,CLI-028,Rio de Janeiro,site,3,3324.9,Concluido
+PED-0016,2025-06-13,Mochila Urban,Utilidades,CLI-060,São Paulo,aplicativo,5,262.4, concluido
+PED-0017, data-invalida, Suporte para Notebook,Utilidades, CLI-085,Belo Horizonte,marketplace,5,146.9,cancelado
+PED-0018,2025-08-27,Webcam Full HD,Acessórios,CLI-074,Curitiba, loja física,5,197.91,Cancelado
+PED-0019,2025-10-31,Mesa Office,Móveis,CLI-025,São Paulo, loja física,2,892.39,concluido
+PED-0020,2025-04-28,Mouse Precision,Acessórios,CLI-030,Fortaleza, aplicativo,5,151.91,Cancelado
+PED-0021,2025-03-10,Mochila Urban,Utilidades,CLI-040,Salvador,site,3,237.41,Concluido
+PED-0022,2025-11-11,Notebook Pulse 14,Eletrônicos,CLI-074,Salvador, loja física,3,3149.91, concluido
+PED-0023,2025-10-01,Mesa Office,Móveis,CLI-043,Brasília,marketplace,5,849.9,Concluido
+PED-0024,2025-10-03,Notebook Pulse 14,Eletrônicos,CLI-050,Belo Horizonte,aplicativo,2,3674.9,CONCLUIDO
+PED-0025,2025-02-09,Headset Cloud,Acessórios,CLI-047,Salvador,marketplace,2,251.91,CONCLUIDO
+PED-0026,2025-08-21,Notebook Pulse 14,Eletrônicos,CLI-070,Brasília, loja física,2,3149.91,CONCLUIDO
+PED-0027,2025-10-16,Smart Speaker Mini,Casa Inteligente,CLI-063,Salvador,site,3,419.89, concluido
+PED-0028,2025-01-23,Suporte para Notebook,Utilidades,CLI-058,Recife, loja física,1,146.9,Concluido
+PED-0029,2025-10-24,Mesa Office,Móveis,CLI-044,São Paulo,site,3,892.39, concluido
+PED-0030,2025-12-13,Teclado Mecânico Pro,Acessórios,CLI-006,Curitiba, loja física,3,346.39,Concluido
+PED-0031,2025-05-21,Notebook Pulse 14,Eletrônicos,CLI-032,Brasília,marketplace,1,3100.10,ENVIADO
+PED-0032,2025-08-05,Webcam Full HD,Acessórios,CLI-005,São Paulo,site,2,175.12,CONCLUIDO
+PED-0033,2025-10-15,Webcam Full HD,Acessórios,CLI-026,Niterói,aplicativo,2,206.02,CANCELADO
+PED-0034,2025-01-04,Teclado Mecânico Pro,Acessórios,CLI-098,Belo Horizonte,aplicativo,3,324.94,CONCLUIDO
+PED-0035,2025-06-22,Cadeira Ergo,Móveis,CLI-014,Rio de Janeiro,aplicativo,1,1164.49,CONCLUIDO
+PED-0036,2025-01-23,Suporte para Notebook,Utilidades,CLI-094,Fortaleza,site,4,140.09,CONCLUIDO
+PED-0037,2025-11-18,Webcam Full HD,Acessórios,CLI-080,Recife,marketplace,1,187.49,CONCLUIDO
+PED-0038,2025-05-29,Notebook Pulse 14,Eletrônicos,CLI-011,Brasília,site,4,3205.01,CONCLUIDO
+PED-0039,2025-07-06,Mouse Precision,Acessórios,CLI-021,Recife,loja física,2,161.68,ENVIADO
+PED-0040,2025-12-16,Mochila Urban,Utilidades,CLI-083,Rio de Janeiro,marketplace,5,256.05,ENVIADO
+PED-0041,2025-07-14,Mesa Office,Móveis,CLI-035,Campinas,marketplace,3,832.58,CONCLUIDO
+PED-0042,2025-06-11,Mesa Office,Móveis,CLI-052,Salvador,site,2,964.26,EM PROCESSAMENTO
+PED-0043,2025-09-13,Suporte para Notebook,Utilidades,CLI-051,Campinas,aplicativo,2,120.53,CONCLUIDO
+PED-0044,2025-10-15,Cadeira Ergo,Móveis,CLI-069,Salvador,aplicativo,5,1173.89,CANCELADO
+PED-0045,2025-03-12,Suporte para Notebook,Utilidades,CLI-066,Fortaleza,site,1,120.87,CONCLUIDO
+PED-0046,2025-12-15,Cadeira Ergo,Móveis,CLI-055,Goiânia,site,4,1288.13,CANCELADO
+PED-0047,2025-09-28,Teclado Mecânico Pro,Acessórios,CLI-033,Porto Alegre,site,1,389.55,ENVIADO
+PED-0048,2025-11-25,Webcam Full HD,Acessórios,CLI-044,Rio de Janeiro,loja física,4,214.95,CONCLUIDO
+PED-0049,2025-05-15,Mouse Precision,Acessórios,CLI-065,Belo Horizonte,site,3,130.06,ENVIADO
+PED-0050,2025-03-20,Webcam Full HD,Acessórios,CLI-048,Belo Horizonte,site,5,206.44,CONCLUIDO
+PED-0051,2025-07-05,Mouse Precision,Acessórios,CLI-113,Salvador,marketplace,1,130.87,CONCLUIDO
+PED-0052,2025-02-13,Teclado Mecânico Pro,Acessórios,CLI-094,Fortaleza,site,5,385.13,CONCLUIDO
+PED-0053,2025-10-09,Cadeira Ergo,Móveis,CLI-022,Salvador,aplicativo,2,1297.83,EM PROCESSAMENTO
+PED-0054,2025-07-24,Mesa Office,Móveis,CLI-086,Campinas,loja física,4,942.49,EM PROCESSAMENTO
+PED-0055,2025-04-26,Mouse Precision,Acessórios,CLI-009,Recife,site,5,135.95,EM PROCESSAMENTO
+PED-0056,2025-01-04,Mesa Office,Móveis,CLI-010,Niterói,site,2,917.59,CONCLUIDO
+PED-0057,2025-02-06,Luminária Smart,Casa Inteligente,CLI-066,Brasília,loja física,4,212.88,CONCLUIDO
+PED-0058,2025-10-20,Webcam Full HD,Acessórios,CLI-074,Fortaleza,marketplace,4,177.84,CANCELADO
+PED-0059,2025-12-04,Mesa Office,Móveis,CLI-056,Recife,aplicativo,4,818.77,CANCELADO
+PED-0060,2025-11-27,Luminária Smart,Casa Inteligente,CLI-013,São Paulo,aplicativo,3,203.57,CONCLUIDO
+PED-0061,2025-10-02,Mesa Office,Móveis,CLI-058,Belo Horizonte,aplicativo,2,838.22,CONCLUIDO
+PED-0062,2025-02-08,Mouse Precision,Acessórios,CLI-057,Porto Alegre,site,1,142.39,ENVIADO
+PED-0063,2025-02-17,Webcam Full HD,Acessórios,CLI-119,Brasília,marketplace,4,220.06,CANCELADO
+PED-0064,2025-07-25,Mouse Precision,Acessórios,CLI-116,São Paulo,marketplace,4,140.59,CONCLUIDO
+PED-0065,2025-08-21,Headset Cloud,Acessórios,CLI-037,Curitiba,aplicativo,2,248.46,CONCLUIDO
+PED-0066,2025-01-30,Mochila Urban,Utilidades,CLI-075,Niterói,site,3,217.32,CONCLUIDO
+PED-0067,2025-09-15,Luminária Smart,Casa Inteligente,CLI-118,Porto Alegre,marketplace,1,199.11,EM PROCESSAMENTO
+PED-0068,2025-02-05,Smart Speaker Mini,Casa Inteligente,CLI-077,Rio de Janeiro,marketplace,4,435.03,CONCLUIDO
+PED-0069,2025-11-01,Teclado Mecânico Pro,Acessórios,CLI-006,Goiânia,site,4,322.06,ENVIADO
+PED-0070,2025-06-11,Teclado Mecânico Pro,Acessórios,CLI-120,Salvador,marketplace,3,350.77,CONCLUIDO
+PED-0071,2025-12-10,Mochila Urban,Utilidades,CLI-083,Salvador,aplicativo,3,231.56,CONCLUIDO
+PED-0072,2025-10-16,Luminária Smart,Casa Inteligente,CLI-013,Rio de Janeiro,marketplace,5,192.81,CONCLUIDO
+PED-0073,2025-02-05,Cadeira Ergo,Móveis,CLI-113,Brasília,loja física,3,1379.88,CONCLUIDO
+PED-0074,2025-12-27,Mouse Precision,Acessórios,CLI-039,Goiânia,site,5,171.59,CONCLUIDO
+PED-0075,2025-03-10,Notebook Pulse 14,Eletrônicos,CLI-034,Rio de Janeiro,site,5,3093.13,CONCLUIDO
+PED-0076,2025-04-18,Mochila Urban,Utilidades,CLI-092,Recife,marketplace,3,222.44,EM PROCESSAMENTO
+PED-0077,2025-01-27,Mouse Precision,Acessórios,CLI-012,Campinas,aplicativo,3,142.46,CONCLUIDO
+PED-0078,2025-03-08,Luminária Smart,Casa Inteligente,CLI-082,Salvador,marketplace,4,186.58,EM PROCESSAMENTO
+PED-0079,2025-02-27,Headset Cloud,Acessórios,CLI-010,Niterói,marketplace,5,269.16,CONCLUIDO
+PED-0080,2025-03-17,Suporte para Notebook,Utilidades,CLI-056,Belo Horizonte,site,3,139.03,CONCLUIDO
+PED-0081,2025-04-18,Luminária Smart,Casa Inteligente,CLI-088,Brasília,site,3,214.85,EM PROCESSAMENTO
+PED-0082,2025-03-21,Headset Cloud,Acessórios,CLI-119,Brasília,marketplace,2,298.07,CANCELADO
+PED-0083,2025-06-20,Luminária Smart,Casa Inteligente,CLI-101,Curitiba,marketplace,3,178.87,CONCLUIDO
+PED-0084,2025-01-20,Smart Speaker Mini,Casa Inteligente,CLI-110,Fortaleza,marketplace,2,388.15,CANCELADO
+PED-0085,2025-04-27,Suporte para Notebook,Utilidades,CLI-029,São Paulo,marketplace,4,125.16,CONCLUIDO
+PED-0086,2025-05-23,Mochila Urban,Utilidades,CLI-045,Campinas,aplicativo,5,269.05,CONCLUIDO
+PED-0087,2025-05-14,Luminária Smart,Casa Inteligente,CLI-023,Goiânia,loja física,1,175.67,CONCLUIDO
+PED-0088,2025-06-10,Teclado Mecânico Pro,Acessórios,CLI-056,Goiânia,site,4,339.01,EM PROCESSAMENTO
+PED-0089,2025-12-29,Mesa Office,Móveis,CLI-056,São Paulo,marketplace,3,850.84,CANCELADO
+PED-0090,2025-06-19,Smart Speaker Mini,Casa Inteligente,CLI-080,Recife,site,3,444.79,EM PROCESSAMENTO
+PED-0091,2025-06-17,Mochila Urban,Utilidades,CLI-052,Niterói,loja física,5,253.25,CONCLUIDO
+PED-0092,2025-07-14,Mesa Office,Móveis,CLI-087,Niterói,marketplace,5,883.99,EM PROCESSAMENTO
+PED-0093,2025-01-01,Mochila Urban,Utilidades,CLI-039,Salvador,marketplace,4,232.39,EM PROCESSAMENTO
+PED-0094,2025-08-27,Teclado Mecânico Pro,Acessórios,CLI-057,Fortaleza,marketplace,5,358.82,CANCELADO
+PED-0095,2025-05-26,Cadeira Ergo,Móveis,CLI-066,Campinas,loja física,1,1297.56,CONCLUIDO
+PED-0096,2025-04-12,Notebook Pulse 14,Eletrônicos,CLI-019,São Paulo,site,2,3279.28,CANCELADO
+PED-0097,2025-02-07,Teclado Mecânico Pro,Acessórios,CLI-059,Curitiba,marketplace,4,376.38,CANCELADO
+PED-0098,2025-12-02,Headset Cloud,Acessórios,CLI-089,São Paulo,site,4,246.98,CONCLUIDO
+PED-0099,2025-12-23,Cadeira Ergo,Móveis,CLI-067,Fortaleza,site,5,1341.13,CONCLUIDO
+PED-0100,2025-08-26,Smart Speaker Mini,Casa Inteligente,CLI-086,Porto Alegre,loja física,4,395.55,EM PROCESSAMENTO
+PED-0101,2025-10-08,Webcam Full HD,Acessórios,CLI-058,Belo Horizonte,aplicativo,4,195.50,CONCLUIDO
+PED-0102,2025-05-22,Mesa Office,Móveis,CLI-099,Porto Alegre,aplicativo,2,967.87,CONCLUIDO
+PED-0103,2025-05-27,Mouse Precision,Acessórios,CLI-031,Salvador,loja física,3,133.77,EM PROCESSAMENTO
+PED-0104,2025-04-29,Smart Speaker Mini,Casa Inteligente,CLI-050,Niterói,marketplace,2,363.74,CONCLUIDO
+PED-0105,2025-10-05,Headset Cloud,Acessórios,CLI-060,Curitiba,site,2,258.43,CANCELADO
+PED-0106,2025-10-27,Headset Cloud,Acessórios,CLI-090,São Paulo,aplicativo,4,293.24,CONCLUIDO
+PED-0107,2025-07-19,Suporte para Notebook,Utilidades,CLI-110,Curitiba,marketplace,4,124.83,CONCLUIDO
+PED-0108,2025-01-15,Mochila Urban,Utilidades,CLI-050,Recife,aplicativo,2,234.77,CANCELADO
+PED-0109,2025-10-01,Cadeira Ergo,Móveis,CLI-004,Curitiba,site,1,1394.12,ENVIADO
+PED-0110,2025-08-25,Headset Cloud,Acessórios,CLI-024,São Paulo,loja física,4,239.40,CONCLUIDO
+PED-0111,2025-06-22,Mesa Office,Móveis,CLI-098,Curitiba,loja física,4,890.84,CONCLUIDO
+PED-0112,2025-10-04,Smart Speaker Mini,Casa Inteligente,CLI-007,Recife,marketplace,1,396.93,ENVIADO
+PED-0113,2025-05-07,Luminária Smart,Casa Inteligente,CLI-026,São Paulo,marketplace,2,207.61,CONCLUIDO
+PED-0114,2025-10-16,Mouse Precision,Acessórios,CLI-028,Fortaleza,loja física,3,163.37,CONCLUIDO
+PED-0115,2025-02-28,Teclado Mecânico Pro,Acessórios,CLI-100,Belo Horizonte,loja física,1,354.55,EM PROCESSAMENTO
+PED-0116,2025-10-22,Luminária Smart,Casa Inteligente,CLI-087,Curitiba,aplicativo,2,216.34,CONCLUIDO
+PED-0117,2025-11-18,Teclado Mecânico Pro,Acessórios,CLI-032,Rio de Janeiro,loja física,5,362.06,CONCLUIDO
+PED-0118,2025-06-27,Teclado Mecânico Pro,Acessórios,CLI-069,Curitiba,loja física,1,370.34,EM PROCESSAMENTO
+PED-0119,2025-08-04,Notebook Pulse 14,Eletrônicos,CLI-106,Fortaleza,site,4,3307.01,CONCLUIDO
+PED-0120,2025-08-24,Notebook Pulse 14,Eletrônicos,CLI-091,Belo Horizonte,aplicativo,2,3802.32,ENVIADO
+PED-0121,2025-05-19,Webcam Full HD,Acessórios,CLI-079,Porto Alegre,aplicativo,4,227.83,CANCELADO
+PED-0122,2025-05-06,Teclado Mecânico Pro,Acessórios,CLI-107,Rio de Janeiro,loja física,4,324.06,CONCLUIDO
+PED-0123,2025-12-09,Mouse Precision,Acessórios,CLI-049,Recife,site,4,158.39,CONCLUIDO
+PED-0124,2025-07-01,Cadeira Ergo,Móveis,CLI-103,Salvador,loja física,3,1246.16,EM PROCESSAMENTO
+PED-0125,2025-09-22,Mochila Urban,Utilidades,CLI-025,Rio de Janeiro,marketplace,4,244.36,CANCELADO
+PED-0126,2025-12-20,Webcam Full HD,Acessórios,CLI-061,Campinas,aplicativo,4,215.39,CONCLUIDO
+PED-0127,2025-07-27,Smart Speaker Mini,Casa Inteligente,CLI-089,Brasília,loja física,5,379.32,CONCLUIDO
+PED-0128,2025-06-26,Mouse Precision,Acessórios,CLI-055,Niterói,loja física,3,157.57,ENVIADO
+PED-0129,2025-05-09,Mouse Precision,Acessórios,CLI-030,Rio de Janeiro,marketplace,3,143.45,CONCLUIDO
+PED-0130,2025-12-20,Webcam Full HD,Acessórios,CLI-024,Brasília,marketplace,4,226.95,CONCLUIDO
