@@ -25,6 +25,12 @@ sales_clean   sales_rejected
 ┌───────────────────┐
 │  Metrics          │  Calcula KPIs de vendas (receita, ticket médio, clientes,
 │  (src/metrics.py) │  taxa de cancelamento) e gera 'monthly_revenue.csv'
+└─────────┬─────────┘
+          │
+          ▼
+┌───────────────────┐
+│  Dashboard UI     │  Painel interativo em Streamlit + Plotly com filtro
+│   (src/app.py)    │  por categorias, KPIs consolidados e evolução mensal
 └───────────────────┘
 ```
 
@@ -56,12 +62,14 @@ data-pilot/
 │   ├── sales_rejected.csv      # Registros em quarentena com motivo_rejeicao
 │   └── monthly_revenue.csv     # Receita mensal agregada (pedidos concluídos)
 ├── src/
+│   ├── app.py                  # Dashboard interativo (Streamlit + Plotly)
 │   ├── extract.py              # Leitura e validação de colunas
 │   ├── transform.py            # Limpeza, regras de qualidade e enriquecimento
 │   ├── metrics.py              # Cálculo de KPIs e agregação mensal
 │   ├── load.py                 # Persistência em CSV (padrão PT-BR: ';' e ',')
 │   └── pipeline.py             # Orquestração e logging
-├── tests/                      # Testes unitários e ponta a ponta (pytest)
+├── tests/                      # Testes unitários, E2E e de interface (pytest)
+├── main.py                     # Ponto de entrada do Streamlit
 ├── pyproject.toml              # Configuração do pytest
 └── requirements.txt            # Dependências do projeto
 ```
@@ -84,7 +92,13 @@ python -m src.pipeline
 
 Os arquivos processados serão gerados em `data_processed/sales_clean.csv`, `data_processed/sales_rejected.csv` e `data_processed/monthly_revenue.csv`, além da exibição dos KPIs consolidados no log.
 
-### 3. Executar os testes automatizados
+### 3. Abrir o painel interativo (Streamlit)
+
+```powershell
+streamlit run main.py
+```
+
+### 4. Executar os testes automatizados
 
 ```powershell
 pytest -v
