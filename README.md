@@ -1,4 +1,4 @@
-# Data Pilot 
+# Data Pilot
 
 ## Arquitetura do Pipeline
 
@@ -23,14 +23,14 @@ sales_clean   sales_rejected
      │
      ▼
 ┌───────────────────┐
-│  Metrics          │  Calcula KPIs de vendas (receita, ticket médio, clientes,
-│  (src/metrics.py) │  taxa de cancelamento) e gera 'monthly_revenue.csv'
+│  Metrics          │  Calcula KPIs com precisão Decimal e agrega receita mensal
+│  (src/metrics.py) │  em 'monthly_revenue.csv'
 └─────────┬─────────┘
           │
           ▼
 ┌───────────────────┐
-│  Dashboard UI     │  Painel interativo em Streamlit + Plotly com filtro
-│   (src/app.py)    │  por categorias, KPIs consolidados e evolução mensal
+│  Dashboard UI     │  Painel interativo em Streamlit + Plotly com tema escuro,
+│   (src/app.py)    │  filtro por categorias, 6 KPIs e evolução mensal
 └───────────────────┘
 ```
 
@@ -50,6 +50,19 @@ sales_clean   sales_rejected
 4. **Enriquecimento (`sales_clean.csv`):**
    - `mes`: período no formato `YYYY-MM`;
    - `receita`: `quantidade * preco_unitario` arredondado em 2 casas decimais.
+
+## Métricas e Dashboard Interativo
+
+- **KPIs consolidados (`calculate_kpis` em `src/metrics.py`):**
+  - **Receita total (`total_revenue`)** e **Ticket médio (`average_ticket_value`)** calculados sobre pedidos concluídos usando `Decimal` (sem erros de ponto flutuante);
+  - **Total de pedidos (`total_orders`)**, **Itens vendidos (`products_sold`)** e **Clientes únicos (`unique_clients`)**;
+  - **Taxa de cancelamento (`cancellation_rate`)** sobre o total de pedidos válidos e **Receita mensal (`monthly_revenue`)**.
+- **Painel Streamlit (`main.py` e `src/app.py`):**
+  - Filtro multi-seleção por `categoria` na barra lateral (`st.pills`);
+  - Painel de destaque com Receita total (com mini-gráfico de área), Pedidos e Ticket médio + faixa secundária com Itens vendidos, Clientes únicos e Taxa de cancelamento formatados no padrão brasileiro;
+  - Gráfico interativo de evolução mensal em Plotly;
+  - Execução automática do pipeline caso `data_processed/sales_clean.csv` ainda não exista em um novo clone;
+  - Tema personalizado em azul escuro definido em `.streamlit/config.toml`.
 
 ## Estrutura do Projeto
 
@@ -103,3 +116,5 @@ streamlit run main.py
 ```powershell
 pytest -v
 ```
+
+A suíte executa 19 testes cobrindo as camadas de ETL, regras de qualidade, precisão das métricas, fluxo ponta a ponta e interações do dashboard via `AppTest`.
