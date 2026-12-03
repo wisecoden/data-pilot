@@ -1,3 +1,4 @@
+from decimal import Decimal
 from pathlib import Path
 
 import pandas as pd
@@ -9,6 +10,7 @@ def test_run_pipeline_end_to_end(tmp_path: Path) -> None:
     raw_path = tmp_path / "raw" / "sales.csv"
     clean_path = tmp_path / "processed" / "sales_clean.csv"
     rejected_path = tmp_path / "processed" / "sales_rejected.csv"
+    monthly_path = tmp_path / "processed" / "monthly_revenue.csv"
 
     raw_path.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(
@@ -40,15 +42,29 @@ def test_run_pipeline_end_to_end(tmp_path: Path) -> None:
         ]
     ).to_csv(raw_path, index=False)
 
-    metrics = run_pipeline(
+    summary = run_pipeline(
         input_path=raw_path,
         clean_output_path=clean_path,
         rejected_output_path=rejected_path,
+        monthly_output_path=monthly_path,
     )
 
-    assert metrics == {"extracted": 2, "clean": 1, "rejected": 1}
+    assert summary == {
+        "extracted": 2,
+        "clean": 1,
+        "rejected": 1,
+        "kpis": {
+            "total_revenue": Decimal("759.60"),
+            "total_orders": 1,
+            "products_sold": 4,
+            "unique_clients": 1,
+            "average_ticket_value": Decimal("759.60"),
+            "cancellation_rate": 0.0,
+        },
+    }
     assert clean_path.is_file()
     assert rejected_path.is_file()
+    assert monthly_path.is_file()
 
     df_clean = pd.read_csv(clean_path, sep=";", decimal=",")
     assert len(df_clean) == 1
@@ -60,3 +76,8 @@ def test_run_pipeline_end_to_end(tmp_path: Path) -> None:
     assert len(df_rejected) == 1
     assert df_rejected.loc[0, "pedido_id"] == "PED-0002"
     assert df_rejected.loc[0, "motivo_rejeicao"] == "data_invalida"
+
+    df_monthly = pd.read_csv(monthly_path, sep=";", decimal=",")
+    assert len(df_monthly) == 1
+    assert df_monthly.loc[0, "mes"] == "2025-02"
+    assert df_monthly.loc[0, "receita"] == 759.6

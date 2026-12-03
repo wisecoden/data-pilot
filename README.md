@@ -20,6 +20,12 @@ data/sales.csv
      ▼         ▼
 sales_clean   sales_rejected
    (.csv)         (.csv + motivo_rejeicao)
+     │
+     ▼
+┌───────────────────┐
+│  Metrics          │  Calcula KPIs de vendas (receita, ticket médio, clientes,
+│  (src/metrics.py) │  taxa de cancelamento) e gera 'monthly_revenue.csv'
+└───────────────────┘
 ```
 
 ## Regras de Limpeza e Qualidade de Dados
@@ -47,10 +53,12 @@ data-pilot/
 │   └── sales.csv               # Base bruta de entrada
 ├── data_processed/             # Saídas geradas pelo pipeline (ignoradas no Git)
 │   ├── sales_clean.csv         # Base limpa pronta para análise/BI
-│   └── sales_rejected.csv      # Registros em quarentena com motivo_rejeicao
+│   ├── sales_rejected.csv      # Registros em quarentena com motivo_rejeicao
+│   └── monthly_revenue.csv     # Receita mensal agregada (pedidos concluídos)
 ├── src/
 │   ├── extract.py              # Leitura e validação de colunas
 │   ├── transform.py            # Limpeza, regras de qualidade e enriquecimento
+│   ├── metrics.py              # Cálculo de KPIs e agregação mensal
 │   ├── load.py                 # Persistência em CSV (padrão PT-BR: ';' e ',')
 │   └── pipeline.py             # Orquestração e logging
 ├── tests/                      # Testes unitários e ponta a ponta (pytest)
@@ -74,7 +82,7 @@ pip install -r requirements.txt
 python -m src.pipeline
 ```
 
-Os arquivos processados serão gerados em `data_processed/sales_clean.csv` e `data_processed/sales_rejected.csv`.
+Os arquivos processados serão gerados em `data_processed/sales_clean.csv`, `data_processed/sales_rejected.csv` e `data_processed/monthly_revenue.csv`, além da exibição dos KPIs consolidados no log.
 
 ### 3. Executar os testes automatizados
 
