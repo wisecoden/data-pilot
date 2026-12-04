@@ -1,4 +1,6 @@
-# Data Pilot
+# DataPilot
+
+O **DataPilot** é uma aplicação ponta a ponta de Engenharia e Análise de Dados para e-commerce/varejo construída em Python. O projeto processa registros brutos de vendas por meio de um **pipeline ETL modular com quarentena de dados inválidos**, consolida indicadores financeiros de precisão exata (`Decimal`), apresenta a operação em um **dashboard interativo (Streamlit + Plotly)** e integra um **agente de IA via OpenRouter** capaz de conversar com os dados usando *function calling* sem inventar números.
 
 ## Arquitetura do Pipeline
 
@@ -23,14 +25,14 @@ sales_clean   sales_rejected
      │
      ▼
 ┌───────────────────┐
-│  Metrics          │  Calcula KPIs com precisão Decimal e agrega receita mensal
-│  (src/metrics.py) │  em 'monthly_revenue.csv'
+│  Metrics          │  Centraliza KPIs em 'calculate_kpis' (incluindo receita
+│  (src/metrics.py) │  média por cliente), 'monthly_revenue' e 'top_cities_revenue'
 └────┬─────────┬────┘
      │         │
      ▼         ▼
 ┌───────────────────┐   ┌───────────────────┐
 │  Dashboard UI     │   │  Agente de Dados  │  Chat multi-turno via OpenRouter
-│   (src/app.py)    │   │   (src/llm.py)    │  com tool calling sobre as métricas
+│   (src/app.py)    │   │   (src/llm.py)    │  com tools ('sales_summary', 'top_cities'...)
 └───────────────────┘   └───────────────────┘
 ```
 
@@ -51,19 +53,28 @@ sales_clean   sales_rejected
    - `mes`: período no formato `YYYY-MM`;
    - `receita`: `quantidade * preco_unitario` arredondado em 2 casas decimais.
 
-## Métricas, Dashboard e Chat com IA
+## Motor de Métricas, Visualização e Agente de IA
 
-- **KPIs consolidados (`calculate_kpis` em `src/metrics.py`):**
-  - **Receita total (`total_revenue`)** e **Ticket médio (`average_ticket_value`)** calculados sobre pedidos concluídos usando `Decimal` (sem erros de ponto flutuante);
-  - **Total de pedidos (`total_orders`)**, **Itens vendidos (`products_sold`)** e **Clientes únicos (`unique_clients`)**;
-  - **Taxa de cancelamento (`cancellation_rate`)** sobre o total de pedidos válidos e **Receita mensal (`monthly_revenue`)**.
-- **Painel Streamlit (`main.py` e `src/app.py`):**
-  - Navegação lateral entre **Painel** e **Converse com os dados** (`st.navigation`);
-  - Filtro multi-seleção por `categoria` (`st.pills`), cartões de destaque + faixa secundária de indicadores no padrão brasileiro e gráfico mensal em Plotly;
-  - Execução automática do pipeline caso `data_processed/sales_clean.csv` ainda não exista em um novo clone e tema escuro em `.streamlit/config.toml`.
-- **Agente de Dados (`src/llm.py`):**
-  - Integração com **OpenRouter** usando *tool calling* (`sales_summary`, `monthly_revenue`, `cancellation_rate` e `category_summary`) como fonte única de verdade (sem inventar números);
-  - Preservação do histórico recente da conversa para perguntas de continuação e *fallback* automático para modelos sem suporte a *tools*.
+### 1. Consolidação com `calculate_kpis` e Receita Média por Cliente (`src/metrics.py`)
+A função **`calculate_kpis(df)`** atua como fonte única de verdade (*single source of truth*) consumida simultaneamente pelo log do pipeline, pelos cartões do painel e pelo agente de IA, garantindo que todos exibam exatamente os mesmos valores:
+
+| Indicador | Função | Destaque de Negócio |
+| :--- | :--- | :--- |
+| **Receita total** | `total_revenue` | Soma exata em `Decimal` dos pedidos concluídos (sem ruído de ponto flutuante). |
+| **Receita média por cliente** | `average_revenue_per_client` | Razão `total_revenue / unique_clients` em `Decimal` (`ROUND_HALF_UP`), evidenciando o valor médio gerado por cliente e a recorrência frente ao ticket médio. |
+| **Ticket médio** | `average_ticket_value` | Valor médio por pedido concluído (`total_revenue / total_orders`). |
+| **Pedidos / Itens / Clientes** | `total_orders`, `products_sold`, `unique_clients` | Volume operacional e alcance da base ativa. |
+| **Taxa de cancelamento** | `cancellation_rate` | Percentual de pedidos cancelados sobre o total de pedidos válidos. |
+
+### 2. Ranking Geográfico (`top_cities_revenue`) e Gráfico Top 5 Cidades (`src/app.py`)
+- **Função `top_cities_revenue(df, limit=5)`:** filtra pedidos concluídos, agrega a receita por `cidade` com arredondamento monetário e ordena de forma decrescente para extrair os principais polos de faturamento.
+- **Painel Interativo (`dashboard`):**
+  - Exibe **7 cartões de KPIs** alimentados por `calculate_kpis` (com destaque para **Receita / cliente** na faixa de indicadores operacionais) e filtro dinâmico por `categoria` na barra lateral (`st.pills`);
+  - Apresenta lado a lado o gráfico de área **Receita por mês** e o **gráfico de barras horizontais Top 5 cidades** em Plotly, com a cidade líder posicionada no topo e recálculo imediato ao filtrar categorias.
+
+### 3. Agente Conversacional e Tool `top_cities` (`src/llm.py`)
+- Página **Converse com os dados** integrada via `st.navigation` com memória das últimas interações do chat;
+- Agente conectado ao **OpenRouter** com *tool calling* sobre `sales_summary` (que expõe inclusive `average_revenue_per_client`), `monthly_revenue`, `cancellation_rate`, `category_summary` e **`top_cities`** (conectada diretamente a `top_cities_revenue`), além de *fallback* automático para modelos gratuitos sem suporte a *tools*.
 
 ## Estrutura do Projeto
 
@@ -76,11 +87,11 @@ data-pilot/
 │   ├── sales_rejected.csv      # Registros em quarentena com motivo_rejeicao
 │   └── monthly_revenue.csv     # Receita mensal agregada (pedidos concluídos)
 ├── src/
-│   ├── app.py                  # Painel interativo e página de chat (Streamlit + Plotly)
+│   ├── app.py                  # Painel interativo (7 KPIs + Top 5 cidades) e chat
 │   ├── extract.py              # Leitura e validação de colunas
-│   ├── llm.py                  # Agente OpenRouter, ferramentas e contexto do chat
+│   ├── llm.py                  # Agente OpenRouter e tools ('sales_summary', 'top_cities'...)
 │   ├── load.py                 # Persistência em CSV (padrão PT-BR: ';' e ',')
-│   ├── metrics.py              # Cálculo de KPIs e agregação mensal
+│   ├── metrics.py              # 'calculate_kpis', 'average_revenue_per_client' e 'top_cities_revenue'
 │   ├── pipeline.py             # Orquestração e logging
 │   └── transform.py            # Limpeza, regras de qualidade e enriquecimento
 ├── tests/                      # Testes unitários, E2E, agente LLM e interface (pytest)
@@ -133,4 +144,4 @@ streamlit run main.py
 pytest -v
 ```
 
-A suíte executa 26 testes cobrindo as camadas de ETL, regras de qualidade, precisão das métricas, fluxo ponta a ponta, agente LLM (com *mocks*) e interações do dashboard/chat via `AppTest`.
+A suíte executa 27 testes cobrindo as camadas de ETL, regras de qualidade, precisão das métricas (`calculate_kpis`, `average_revenue_per_client` e `top_cities_revenue`), fluxo ponta a ponta, agente LLM e interações do dashboard/chat via `AppTest`.
