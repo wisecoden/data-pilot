@@ -26,7 +26,7 @@ def test_app_renders_kpis_and_filters_by_category() -> None:
     at = AppTest.from_file(MAIN_SCRIPT).run()
 
     assert not at.exception
-    assert len(at.metric) == 6
+    assert len(at.metric) == 7
 
     initial_values = [m.value for m in at.metric]
     assert initial_values == [
@@ -35,6 +35,7 @@ def test_app_renders_kpis_and_filters_by_category() -> None:
         "R$ 2.000,33",
         "264",
         "61",
+        "R$ 2.721,77",
         "13,95%",
     ]
 
@@ -50,6 +51,7 @@ def test_app_renders_kpis_and_filters_by_category() -> None:
         "R$ 2.959,09",
         "42",
         "13",
+        "R$ 3.414,33",
         "16,00%",
     ]
 

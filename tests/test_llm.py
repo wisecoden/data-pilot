@@ -24,6 +24,7 @@ def _sample_df() -> pd.DataFrame:
             {
                 "pedido_id": "PED-0001",
                 "cliente_id": "CLI-001",
+                "cidade": "São Paulo",
                 "categoria": "Móveis",
                 "quantidade": 2,
                 "receita": 300.00,
@@ -33,6 +34,7 @@ def _sample_df() -> pd.DataFrame:
             {
                 "pedido_id": "PED-0002",
                 "cliente_id": "CLI-002",
+                "cidade": "Recife",
                 "categoria": "Acessórios",
                 "quantidade": 1,
                 "receita": 150.00,
@@ -49,6 +51,7 @@ def test_tools_definitions_have_valid_function_names() -> None:
         "monthly_revenue",
         "cancellation_rate",
         "category_summary",
+        "top_cities",
     }
     actual_names = {tool["function"]["name"] for tool in TOOLS}
     assert actual_names == expected_names
@@ -65,8 +68,12 @@ def test_execute_tool_returns_clean_keys_and_values() -> None:
         "products_sold": 2,
         "unique_clients": 1,
         "average_ticket_value": 300.0,
+        "average_revenue_per_client": 300.0,
         "cancellation_rate": 50.0,
     }
+
+    cities = execute_tool("top_cities", df)
+    assert cities == {"top_cities": [{"cidade": "São Paulo", "receita": 300.0}]}
 
     monthly = execute_tool("monthly_revenue", df)
     assert monthly == {"monthly_revenue": [{"mes": "2025-02", "receita": 300.0}]}
@@ -185,7 +192,7 @@ def test_run_agent_executes_tool_calls_and_preserves_history() -> None:
 def test_ask_openrouter_without_api_key_returns_warning(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr("src.llm.load_dotenv", lambda: False)
+    monkeypatch.setattr("src.llm.load_dotenv", lambda **_kwargs: False)
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
 
     msg = ask_openrouter("Qual a receita?", _sample_df())
@@ -195,7 +202,7 @@ def test_ask_openrouter_without_api_key_returns_warning(
 def test_ask_openrouter_falls_back_when_model_lacks_tool_support(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr("src.llm.load_dotenv", lambda: False)
+    monkeypatch.setattr("src.llm.load_dotenv", lambda **_kwargs: False)
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
 
     class _FakeOpenRouterContext:

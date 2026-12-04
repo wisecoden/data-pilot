@@ -47,12 +47,13 @@ def run_pipeline(
         "kpis": kpis,
     }
     logger.info(
-        "KPIs de vendas (concluídos): receita=%s | pedidos=%d | itens=%d | clientes=%d | ticket_medio=%s | taxa_cancelamento=%.2f%%",
+        "KPIs de vendas (concluídos): receita=%s | pedidos=%d | itens=%d | clientes=%d | ticket_medio=%s | receita_cliente=%s | taxa_cancelamento=%.2f%%",
         kpis["total_revenue"],
         kpis["total_orders"],
         kpis["products_sold"],
         kpis["unique_clients"],
         kpis["average_ticket_value"],
+        kpis["average_revenue_per_client"],
         kpis["cancellation_rate"],
     )
     logger.info("Pipeline finalizado com sucesso.")

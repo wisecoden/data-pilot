@@ -9,7 +9,7 @@ from typing import cast
 
 import pandas as pd
 from dotenv import load_dotenv
-from openrouter import OpenRouter
+from openrouter import OpenRouter, errors
 from openrouter.components import (
     ChatFunctionToolFunctionTypedDict,
     ChatMessagesTypedDict,
@@ -21,11 +21,13 @@ from src.metrics import (
     cancellation_rate,
     completed_orders,
     monthly_revenue,
+    top_cities_revenue,
 )
 
 logger = logging.getLogger(__name__)
 
 DEFAULT_MODEL = "openai/gpt-4o-mini"
+DEFAULT_MAX_TOKENS = 800
 MAX_TOOL_ROUNDS = 3
 MAX_HISTORY_MESSAGES = 10
 
@@ -34,7 +36,12 @@ TOOLS: list[ChatFunctionToolFunctionTypedDict] = [
         "type": "function",
         "function": {
             "name": "sales_summary",
-            "description": "Retorna os principais indicadores consolidados das vendas.",
+            "description": (
+                "Retorna todos os indicadores gerais consolidados das vendas: "
+                "receita total, total de pedidos concluídos, itens vendidos, "
+                "clientes únicos, ticket médio por pedido, receita média por cliente "
+                "e taxa de cancelamento."
+            ),
             "parameters": {"type": "object", "properties": {}},
         },
     },
@@ -58,7 +65,19 @@ TOOLS: list[ChatFunctionToolFunctionTypedDict] = [
         "type": "function",
         "function": {
             "name": "category_summary",
-            "description": "Retorna os indicadores de vendas agrupados por categoria de produto.",
+            "description": (
+                "Retorna os indicadores de vendas agrupados por categoria de produto "
+                "(receita total, pedidos, itens vendidos, clientes únicos, ticket médio, "
+                "receita média por cliente e taxa de cancelamento)."
+            ),
+            "parameters": {"type": "object", "properties": {}},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "top_cities",
+            "description": "Retorna as 5 cidades com maior receita em pedidos concluídos.",
             "parameters": {"type": "object", "properties": {}},
         },
     },
@@ -82,6 +101,9 @@ def _category_summary(df: pd.DataFrame) -> list[dict[str, object]]:
                 "products_sold": kpis["products_sold"],
                 "unique_clients": kpis["unique_clients"],
                 "average_ticket_value": float(kpis["average_ticket_value"]),
+                "average_revenue_per_client": float(
+                    kpis["average_revenue_per_client"]
+                ),
                 "cancellation_rate": kpis["cancellation_rate"],
             }
         )
@@ -100,6 +122,7 @@ def execute_tool(name: str, df: pd.DataFrame) -> dict[str, object]:
             "products_sold": kpis["products_sold"],
             "unique_clients": kpis["unique_clients"],
             "average_ticket_value": float(kpis["average_ticket_value"]),
+            "average_revenue_per_client": float(kpis["average_revenue_per_client"]),
             "cancellation_rate": kpis["cancellation_rate"],
         }
 
@@ -113,6 +136,9 @@ def execute_tool(name: str, df: pd.DataFrame) -> dict[str, object]:
         },
         "category_summary": lambda: {
             "categories": _category_summary(df),
+        },
+        "top_cities": lambda: {
+            "top_cities": top_cities_revenue(df, limit=5).to_dict(orient="records"),
         },
     }
     tool = tools.get(name)
@@ -155,7 +181,8 @@ def run_agent(
                 "Você é um agente de análise de vendas do painel DataPilot. "
                 "Responda em português do Brasil de forma clara e objetiva, sem inventar dados. "
                 "Use as ferramentas disponíveis sempre que precisar consultar números; "
-                "elas são a única fonte permitida."
+                "elas são a única fonte permitida. Sempre consulte 'sales_summary' antes de "
+                "afirmar que um indicador geral não está disponível."
             ),
         },
     ]
@@ -172,6 +199,7 @@ def run_agent(
                 messages=messages,
                 tools=TOOLS,
                 tool_choice="auto",
+                max_tokens=DEFAULT_MAX_TOKENS,
             ),
         )
         if not response.choices:
@@ -228,8 +256,10 @@ def build_data_context(df: pd.DataFrame) -> dict[str, object]:
         "products_sold": kpis["products_sold"],
         "unique_clients": kpis["unique_clients"],
         "average_ticket_value": float(kpis["average_ticket_value"]),
+        "average_revenue_per_client": float(kpis["average_revenue_per_client"]),
         "cancellation_rate": kpis["cancellation_rate"],
         "monthly_revenue": monthly_revenue(df).to_dict(orient="records"),
+        "top_cities": top_cities_revenue(df, limit=5).to_dict(orient="records"),
         "categories": _category_summary(df),
     }
 
@@ -253,7 +283,7 @@ def ask_openrouter(
     history: Sequence[Mapping[str, object]] | None = None,
 ) -> str:
     """Envia a pergunta ao OpenRouter usando o agente com ferramentas (e fallback direto)."""
-    _ = load_dotenv()
+    _ = load_dotenv(override=True)
     api_key = (os.getenv("OPENROUTER_API_KEY") or "").strip()
     if not api_key:
         return "Defina OPENROUTER_API_KEY no arquivo .env para conversar com os dados."
@@ -262,6 +292,8 @@ def ask_openrouter(
         with OpenRouter(api_key=api_key) as client:
             try:
                 return run_agent(client, question, df, history=history)
+            except errors.PaymentRequiredResponseError:
+                raise
             except Exception as tool_exc:
                 # Fallback automático caso o modelo configurado não suporte tool calling
                 if "tool" not in str(tool_exc).lower():
@@ -283,6 +315,7 @@ def ask_openrouter(
                     client.chat.send(
                         model=_resolve_model(),
                         messages=fallback_messages,
+                        max_tokens=DEFAULT_MAX_TOKENS,
                     ),
                 )
                 if response.choices and isinstance(
@@ -290,6 +323,13 @@ def ask_openrouter(
                 ):
                     return response.choices[0].message.content
                 return "O modelo não retornou uma resposta válida. Tente novamente."
+    except errors.PaymentRequiredResponseError:
+        logger.warning("Saldo de créditos insuficiente no OpenRouter.")
+        return (
+            "Créditos insuficientes na sua conta do OpenRouter para usar este modelo. "
+            "Adicione créditos no painel do OpenRouter ou altere OPENROUTER_MODEL no .env "
+            "para um modelo gratuito (ex.: openrouter/free)."
+        )
     except Exception:
         logger.exception("Erro ao conectar ao OpenRouter.")
         return "Não foi possível conectar ao OpenRouter. Verifique sua chave/modelo e tente novamente."

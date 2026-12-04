@@ -8,7 +8,7 @@ import plotly.express as px
 import streamlit as st
 
 from src.llm import ask_openrouter
-from src.metrics import calculate_kpis, monthly_revenue
+from src.metrics import calculate_kpis, monthly_revenue, top_cities_revenue
 from src.pipeline import DEFAULT_CLEAN_PATH, run_pipeline
 
 
@@ -43,6 +43,7 @@ def dashboard() -> None:
     filtered_df = df[df["categoria"].isin(categories)] if categories else df
     kpis = calculate_kpis(filtered_df)
     data = monthly_revenue(filtered_df)
+    cities_data = top_cities_revenue(filtered_df, limit=5)
 
     with st.container(
         horizontal=True,
@@ -80,7 +81,7 @@ def dashboard() -> None:
             height=132,
         )
 
-    items_col, clients_col, cancel_col = st.columns(3)
+    items_col, clients_col, client_rev_col, cancel_col = st.columns(4)
     items_col.metric(
         ":orange-badge[:material/inventory_2: Itens vendidos]",
         kpis["products_sold"],
@@ -89,6 +90,11 @@ def dashboard() -> None:
     clients_col.metric(
         ":blue-badge[:material/group: Clientes únicos]",
         kpis["unique_clients"],
+        border=True,
+    )
+    client_rev_col.metric(
+        ":violet-badge[:material/account_balance_wallet: Receita / cliente]",
+        format_brl(kpis["average_revenue_per_client"]),
         border=True,
     )
     cancel_rate_fmt = f"{kpis['cancellation_rate']:.2f}".replace(".", ",") + "%"
@@ -100,35 +106,68 @@ def dashboard() -> None:
 
     st.space("small")
 
-    fig = px.line(data, x="mes", y="receita", markers=True)
-    fig.update_traces(
+    fig_monthly = px.line(data, x="mes", y="receita", markers=True)
+    fig_monthly.update_traces(
         line={"color": "#cba6f7", "width": 3},
         marker={"color": "#b4befe", "size": 7},
         fill="tozeroy",
         fillcolor="rgba(203, 166, 247, 0.08)",
     )
-    fig.update_layout(
+    fig_monthly.update_layout(
         height=380,
         margin={"l": 20, "r": 20, "t": 20, "b": 16},
         hovermode="x unified",
         xaxis_title=None,
         yaxis_title=None,
     )
-    fig.update_yaxes(tickprefix="R$ ", tickformat="~s")
+    fig_monthly.update_yaxes(tickprefix="R$ ", tickformat="~s")
 
-    with st.container(border=True):
-        with st.container(
-            horizontal=True,
-            horizontal_alignment="distribute",
-            vertical_alignment="center",
-        ):
-            st.subheader(":material/show_chart: Receita por mês")
-            st.badge("Mensal", color="blue")
-        st.plotly_chart(
-            fig,
-            width="stretch",
-            config={"displayModeBar": False, "scrollZoom": False},
-        )
+    fig_cities = px.bar(
+        cities_data,
+        x="receita",
+        y="cidade",
+        orientation="h",
+    )
+    fig_cities.update_traces(marker={"color": "#b4befe"})
+    fig_cities.update_layout(
+        height=380,
+        margin={"l": 20, "r": 20, "t": 20, "b": 16},
+        xaxis_title=None,
+        yaxis_title=None,
+        yaxis={"categoryorder": "total ascending"},
+    )
+    fig_cities.update_xaxes(tickprefix="R$ ", tickformat="~s")
+
+    monthly_col, cities_col = st.columns([1.45, 1])
+    with monthly_col:
+        with st.container(border=True):
+            with st.container(
+                horizontal=True,
+                horizontal_alignment="distribute",
+                vertical_alignment="center",
+            ):
+                st.subheader(":material/show_chart: Receita por mês")
+                st.badge("Mensal", color="blue")
+            st.plotly_chart(
+                fig_monthly,
+                width="stretch",
+                config={"displayModeBar": False, "scrollZoom": False},
+            )
+
+    with cities_col:
+        with st.container(border=True):
+            with st.container(
+                horizontal=True,
+                horizontal_alignment="distribute",
+                vertical_alignment="center",
+            ):
+                st.subheader(":material/location_city: Top 5 cidades")
+                st.badge("Top 5", color="violet")
+            st.plotly_chart(
+                fig_cities,
+                width="stretch",
+                config={"displayModeBar": False, "scrollZoom": False},
+            )
 
 
 def data_chat() -> None:

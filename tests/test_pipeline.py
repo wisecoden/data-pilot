@@ -59,6 +59,7 @@ def test_run_pipeline_end_to_end(tmp_path: Path) -> None:
             "products_sold": 4,
             "unique_clients": 1,
             "average_ticket_value": Decimal("759.60"),
+            "average_revenue_per_client": Decimal("759.60"),
             "cancellation_rate": 0.0,
         },
     }

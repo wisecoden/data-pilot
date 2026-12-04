@@ -44,6 +44,16 @@ def average_ticket_value(df: pd.DataFrame) -> Decimal:
     )
 
 
+def average_revenue_per_client(df: pd.DataFrame) -> Decimal:
+    """Calcula a receita média gerada por cliente único em pedidos concluídos."""
+    clients = unique_clients(df)
+    if clients == 0:
+        return Decimal("0.00")
+    return (total_revenue(df) / Decimal(clients)).quantize(
+        Decimal("0.01"), rounding=ROUND_HALF_UP
+    )
+
+
 def cancellation_rate(df: pd.DataFrame) -> float:
     """Calcula o percentual de pedidos cancelados sobre o total de pedidos válidos."""
     total = int(df["pedido_id"].nunique())
@@ -66,6 +76,23 @@ def monthly_revenue(df: pd.DataFrame) -> pd.DataFrame:
     return grouped.sort_values(by="mes").reset_index(drop=True)
 
 
+def top_cities_revenue(df: pd.DataFrame, limit: int = 5) -> pd.DataFrame:
+    """Retorna as top N cidades com maior receita em pedidos concluídos."""
+    valid = completed_orders(df)
+    if valid.empty or "cidade" not in valid.columns:
+        return pd.DataFrame(
+            {"cidade": pd.Series(dtype="string"), "receita": pd.Series(dtype="float64")}
+        )
+
+    grouped = valid.groupby("cidade", as_index=False)[["receita"]].sum()
+    grouped["receita"] = grouped["receita"].round(2)
+    return (
+        grouped.sort_values(by=["receita", "cidade"], ascending=[False, True])
+        .head(limit)
+        .reset_index(drop=True)
+    )
+
+
 def calculate_kpis(df: pd.DataFrame) -> dict[str, Decimal | int | float]:
     """Consolida os principais KPIs de vendas a partir da base limpa."""
     return {
@@ -74,5 +101,6 @@ def calculate_kpis(df: pd.DataFrame) -> dict[str, Decimal | int | float]:
         "products_sold": products_sold(df),
         "unique_clients": unique_clients(df),
         "average_ticket_value": average_ticket_value(df),
+        "average_revenue_per_client": average_revenue_per_client(df),
         "cancellation_rate": cancellation_rate(df),
     }
