@@ -7,6 +7,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from src.llm import ask_openrouter
 from src.metrics import calculate_kpis, monthly_revenue
 from src.pipeline import DEFAULT_CLEAN_PATH, run_pipeline
 
@@ -25,13 +26,7 @@ def load_data(clean_path: Path = DEFAULT_CLEAN_PATH) -> pd.DataFrame:
     return pd.read_csv(clean_path, sep=";", decimal=",")
 
 
-def main() -> None:
-    st.set_page_config(
-        page_title="DataPilot",
-        page_icon=":material/analytics:",
-        layout="wide",
-    )
-
+def dashboard() -> None:
     df = load_data()
 
     with st.sidebar:
@@ -136,5 +131,55 @@ def main() -> None:
         )
 
 
-if __name__ == "__main__":
-    main()
+def data_chat() -> None:
+    st.markdown(
+        """
+        <style>
+        [data-testid="stChatMessage"] p { font-size: 1.15rem; line-height: 1.7; }
+        [data-testid="stChatInput"] textarea { font-size: 1.1rem; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    messages: list[dict[str, str]] = st.session_state.setdefault(
+        "data_chat_messages", []
+    )
+
+    with st.sidebar:
+        st.subheader(":material/tune: Controle")
+        if st.button(
+            "Limpar conversa",
+            icon=":material/delete_sweep:",
+            width="stretch",
+            disabled=not messages,
+        ):
+            st.session_state["data_chat_messages"] = []
+            st.rerun()
+
+    st.title(":material/forum: :violet[Converse com os dados]", anchor=False)
+    st.caption("Pergunte sobre os indicadores calculados no painel.")
+
+    for msg in messages:
+        with st.chat_message(msg["role"], avatar=msg.get("avatar")):
+            st.write(msg["content"])
+
+    if question := st.chat_input(
+        "Faça uma pergunta sobre os dados",
+        submit_mode="disable",
+    ):
+        history = list(messages)
+        messages.append({"role": "user", "content": question})
+        with st.chat_message("user"):
+            st.write(question)
+        with st.chat_message("assistant", avatar=":material/robot_2:"):
+            with st.spinner("Consultando os dados..."):
+                answer = ask_openrouter(question, load_data(), history=history)
+            st.write(answer)
+        messages.append(
+            {
+                "role": "assistant",
+                "content": answer,
+                "avatar": ":material/robot_2:",
+            }
+        )
